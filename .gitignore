@@ -1,0 +1,12 @@
+# Dependency directories
+node_modules/
+__pycache__/
+*.pyc
+
+# Environment variables / Secrets
+.env
+.env.local
+
+# Build outputs
+dist/
+build/
