@@ -22,9 +22,21 @@ const limiter = rateLimit({
 });
 app.use('/api/', limiter);
 
+// Health Check Endpoint
+app.get('/health', async (req, res) => {
+  // Check if DB is connected
+  const dbStatus = mongoose.connection.readyState === 1;
+  if (dbStatus) {
+    res.status(200).json({ status: 'UP', database: 'connected' });
+  } else {
+    res.status(503).json({ status: 'DOWN', database: 'disconnected' });
+  }
+});
+
 // Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/tasks', require('./routes/tasks'));
+
 
 const PORT = process.env.PORT || 5000;
 // Fixed line:
