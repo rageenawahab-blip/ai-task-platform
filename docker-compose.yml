@@ -1,10 +1,9 @@
-version: '3.8'
-
 services:
   backend:
     build: ./backend
     ports:
       - "5000:5000"
+    # REMOVED: - ./backend:/app (This allows the Docker image internal code to run)
     environment:
       - PORT=5000
       - MONGO_URI=mongodb://mongodb:27017/aitasks
@@ -14,22 +13,22 @@ services:
       - mongodb
       - redis
 
-frontend:
-    build: ./frontend
-    ports:
-      - "3000:3000"
-    environment:
-      - VITE_API_URL=http://localhost:5000
-    depends_on:
-      - backend
   worker:
     build: ./worker
+    # REMOVED: - ./worker:/app (Same as above)
     environment:
       - MONGO_URI=mongodb://mongodb:27017/aitasks
       - REDIS_URL=redis://redis:6379
     depends_on:
       - mongodb
       - redis
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
 
   mongodb:
     image: mongo:6.0

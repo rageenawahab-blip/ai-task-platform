@@ -27,4 +27,5 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/tasks', require('./routes/tasks'));
 
 const PORT = process.env.PORT || 5000;
-app.规律 = app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// Fixed line:
+const server = app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

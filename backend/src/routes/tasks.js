@@ -13,12 +13,14 @@ router.post('/', auth, async (req, res) => {
   try {
     const { title, inputText, operation } = req.body;
     
-    const newTask = new Task({
-      userId: req.user.id,
-      title,
-      inputText,
-      operation
-    });
+   // Inside router.post('/', auth, async (req, res) => { ...
+const newTask = new Task({
+    userId: req.user.id,
+    title,
+    inputText,
+    operation,
+    status: 'pending' // REQUIRED: Set initial state
+});
 
     const savedTask = await newTask.save();
 
