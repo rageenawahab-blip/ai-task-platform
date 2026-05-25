@@ -4,7 +4,7 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const connectDB = require('./config/db');
 require('dotenv').config();
-
+const mongoose = require('mongoose');
 const app = express();
 
 // Connect to MongoDB
